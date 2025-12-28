@@ -1,0 +1,80 @@
+{
+    "title": "UUID Generator Input",
+    "description": "Configure the UUID generation settings. The Actor will generate universally unique identifiers (UUIDs) based on your selected version, quantity, and format preferences. All fields have sensible defaults for quick testing.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "uuidVersion": {
+            "title": "UUID Version",
+            "type": "string",
+            "description": "Select the UUID version to generate:\n- **v1** (Timestamp-based): Includes timestamp and MAC address, useful for time-ordered IDs\n- **v4** (Random): Cryptographically strong random identifiers, most common choice\n- **v5** (Namespace-based): Deterministic UUIDs based on namespace + name, same input = same output",
+            "enum": ["v1", "v4", "v5"],
+            "enumTitles": ["v1 - Timestamp-based", "v4 - Random (recommended)", "v5 - Namespace-based"],
+            "default": "v4",
+            "editor": "select"
+        },
+        "quantity": {
+            "title": "Quantity",
+            "type": "integer",
+            "description": "Number of UUIDs to generate (1 to 100,000). Start with a small number for testing, then increase as needed. Performance: ~10,000 UUIDs generated in 1-2 seconds.",
+            "minimum": 1,
+            "maximum": 100000,
+            "default": 10,
+            "editor": "number",
+            "prefill": 10
+        },
+        "namespace": {
+            "title": "Namespace (for UUID v5)",
+            "type": "string",
+            "description": "Namespace for UUID v5 generation. Options: 'dns', 'url', 'oid', 'x500', or a custom UUID string. Only used when UUID version is set to v5.",
+            "default": "dns",
+            "editor": "textfield",
+            "prefill": "dns"
+        },
+        "name": {
+            "title": "Name (for UUID v5)",
+            "type": "string",
+            "description": "Name string to generate UUID v5. Required when using UUID v5. Same name + namespace combination will always produce the same UUID. Example: 'example.com', 'user-123', etc.",
+            "editor": "textfield",
+            "prefill": "example.com"
+        },
+        "outputFormat": {
+            "title": "Output Format",
+            "type": "string",
+            "description": "Format for exporting UUIDs:\n- **json**: Structured data with metadata, saved to dataset\n- **csv**: Spreadsheet format, saved to key-value store (also in dataset)\n- **txt**: Plain text, one UUID per line, saved to key-value store (also in dataset)",
+            "enum": ["json", "csv", "txt"],
+            "enumTitles": ["JSON - Structured data", "CSV - Spreadsheet format", "TXT - Plain text"],
+            "default": "json",
+            "editor": "select"
+        },
+        "includeUppercase": {
+            "title": "Uppercase Format",
+            "type": "boolean",
+            "description": "Convert UUIDs to uppercase (e.g., 550E8400-E29B-41D4-A716-446655440000). Default is lowercase.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "includeHyphens": {
+            "title": "Include Hyphens",
+            "type": "boolean",
+            "description": "Include hyphens in UUID format. With hyphens: 550e8400-e29b-41d4-a716-446655440000, without: 550e8400e29b41d4a716446655440000",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "addTimestamp": {
+            "title": "Add Timestamp",
+            "type": "boolean",
+            "description": "Include generation timestamp in output (ISO 8601 format). Useful for tracking when UUIDs were created.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "addIndex": {
+            "title": "Add Index",
+            "type": "boolean",
+            "description": "Include sequential index number in output (1, 2, 3, ...). Useful for tracking UUID order and verification.",
+            "default": false,
+            "editor": "checkbox"
+        }
+    },
+    "required": ["uuidVersion", "quantity", "outputFormat"]
+}

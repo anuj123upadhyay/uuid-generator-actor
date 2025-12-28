@@ -1,0 +1,50 @@
+{
+	"actorSpecification": 1,
+	"name": "uuid-generator",
+	"title": "UUID Generator - Bulk UUID Creation Tool",
+	"description": "Generate universally unique identifiers (UUIDs) in bulk with support for UUID v1 (timestamp-based), v4 (random), and v5 (namespace-based). Perfect for developers, QA testers, and database administrators who need reliable, RFC-compliant unique identifiers. Export in JSON, CSV, or plain text format.",
+	"version": "1.0",
+	"buildTag": "latest",
+	"meta": {
+		"templateId": "python-empty"
+	},
+	"dockerfile": "../Dockerfile",
+	"input": "./INPUT_SCHEMA.json",
+	"output": "./OUTPUT_SCHEMA.json",
+	"storages": {
+		"dataset": {
+			"actorSpecification": 1,
+			"title": "Generated UUIDs",
+			"description": "Dataset containing all generated UUIDs with optional metadata",
+			"views": {
+				"overview": {
+					"title": "Overview",
+					"transformation": {
+						"fields": ["uuid", "version", "index", "timestamp"]
+					},
+					"display": {
+						"component": "table",
+						"properties": {
+							"uuid": {
+								"label": "UUID",
+								"format": "text"
+							},
+							"version": {
+								"label": "Version",
+								"format": "text"
+							},
+							"index": {
+								"label": "Index",
+								"format": "number"
+							},
+							"timestamp": {
+								"label": "Generated At",
+								"format": "text"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

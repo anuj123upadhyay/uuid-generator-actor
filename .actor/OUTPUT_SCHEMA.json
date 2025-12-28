@@ -1,0 +1,26 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "UUID Generator Output",
+    "description": "Generated UUIDs are stored in the default dataset (JSON format) or key-value store (CSV/TXT format). The dataset contains all UUIDs with optional metadata like version, index, and timestamp.",
+    "type": "object",
+    "properties": {
+        "uuids": {
+            "type": "string",
+            "title": "Generated UUIDs 🔑",
+            "description": "All generated UUIDs in JSON format with metadata",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "csvOutput": {
+            "type": "string",
+            "title": "CSV Export 📊",
+            "description": "UUIDs in CSV format (available when outputFormat is set to 'csv')",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+        },
+        "txtOutput": {
+            "type": "string",
+            "title": "Plain Text Export 📄",
+            "description": "UUIDs in plain text format, one per line (available when outputFormat is set to 'txt')",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+        }
+    }
+}
